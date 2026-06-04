@@ -7,15 +7,15 @@ title: Concepts
 
 ## Design philosophy
 
-`view_model_core` is intentionally minimal. It provides **primitives** — the bare minimum wiring to connect Flutter widgets to ViewModel state — without prescribing how you structure your app, where you put your business logic, or how you handle dependency injection.
+`view_model_core` is intentionally minimal. It provides **primitives**: the bare wiring needed to connect Flutter widgets to ViewModel state, without prescribing how you structure your app, where your business logic lives, or how you handle dependency injection.
 
 This is a deliberate trade-off:
 
-- **No DI framework** — inject dependencies via constructors or your preferred DI solution
-- **No routing** — use GoRouter, auto_route, or Navigator 2.0 — whatever fits
-- **No code generation** — plain Dart classes, no build_runner or source_gen
+- **No DI framework.** Inject dependencies via constructors or your preferred DI solution.
+- **No routing.** Use GoRouter, auto_route, or Navigator 2.0, whatever fits.
+- **No code generation.** Plain Dart classes, no build_runner or source_gen.
 
-If you need those, look at [flutter_bloc](https://pub.dev/packages/flutter_bloc), [riverpod](https://pub.dev/packages/riverpod), or [get_it](https://pub.dev/packages/get_it). If you want thin wiring and full control, keep reading.
+If you need those, see [flutter_bloc](https://pub.dev/packages/flutter_bloc), [riverpod](https://pub.dev/packages/riverpod), or [get_it](https://pub.dev/packages/get_it). If you want thin wiring and full control, read on.
 
 ---
 
@@ -38,7 +38,7 @@ The Widget:
 - Calls actions on user interaction
 - Subscribes to changes via `ListenableBuilder` or `AnimatedBuilder`
 
-This separation makes ViewModels trivially unit-testable — no widget tree required.
+This separation makes ViewModels trivially unit-testable, with no widget tree required.
 
 ---
 
@@ -101,9 +101,9 @@ If you add a new variant to `AsyncValue`, the compiler tells you every place tha
 
 ## Commands: reusable units of work
 
-As ViewModels grow, action state (running, error, result) tends to leak into the data layer. Commands encapsulate a single async action with its own state, separate from the ViewModel's data state.
+As ViewModels grow, action state (running, error, result) tends to leak into the data layer. Commands keep a single async action and its state in one place, separate from the ViewModel's data state.
 
-The key insight: commands are **reusable**. Multiple ViewModels can hold the same command type, or share the same instance.
+Commands are also **reusable**: multiple ViewModels can hold the same command type, or share the same instance.
 
 ```dart
 class LoadUserCommand extends Command<AsyncValue<User>> {
@@ -148,7 +148,7 @@ class SettingsViewModel extends ViewModel {
 }
 ```
 
-Commands don't prescribe a state type. Use `AsyncValue<T>` when it fits, or bring your own sealed class. The `Command` base class only manages the running guard — everything else is yours.
+Commands don't prescribe a state type. Use `AsyncValue<T>` when it fits, or bring your own sealed class. The `Command` base class only manages the running guard; everything else is yours.
 
 ---
 
@@ -176,11 +176,11 @@ Every primitive in `view_model_core` is designed for testability:
 
 | Primitive | Testing approach |
 |---|---|
-| `ViewModel` | Pure Dart unit test — instantiate, call methods, verify state |
-| `ViewModelScope` | Widget test with `ViewModelScope.value` to inject a mock VM |
-| `ViewModelProvider` | Widget test — look up VM via `of()` or `read()` |
-| `Command` | Unit test — instantiate, call `execute`, verify state transitions |
-| `AsyncValue` | Unit test — create variants, pattern match, verify equality |
-| `EventBus` | Unit test — emit events, verify subscribers receive them |
+| `ViewModel` | Pure Dart unit test. Instantiate, call methods, verify state. |
+| `ViewModelScope` | Widget test with `ViewModelScope.value` to inject a mock VM. |
+| `ViewModelProvider` | Widget test. Look up VM via `of()` or `read()`. |
+| `Command` | Unit test. Instantiate, call `execute`, verify state transitions. |
+| `AsyncValue` | Unit test. Create variants, pattern match, verify equality. |
+| `EventBus` | Unit test. Emit events, verify subscribers receive them. |
 
 No special test utilities or mocking frameworks required.

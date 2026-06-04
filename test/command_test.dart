@@ -108,7 +108,7 @@ void main() {
   });
 }
 
-// ── Test helpers ────────────────────────────────────────
+// Test helpers
 
 sealed class _TestState {
   const _TestState();

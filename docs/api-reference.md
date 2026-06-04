@@ -40,7 +40,7 @@ class ViewModelProvider<T extends ViewModel> extends InheritedWidget {
 
 | Method | Description |
 |---|---|
-| `ViewModelProvider.of<T>(context)` | Looks up the nearest `ViewModelProvider<T>` above `context`. Establishes an inheritance dependency — the calling widget rebuilds when the VM notifies. Throws if not found. |
+| `ViewModelProvider.of<T>(context)` | Looks up the nearest `ViewModelProvider<T>` above `context`. Establishes an inheritance dependency, so the calling widget rebuilds when the VM notifies. Throws if not found. |
 | `ViewModelProvider.read<T>(context)` | Reads the VM without establishing a dependency. Use inside callbacks (e.g. `onPressed`) where you don't want rebuilds. Throws if not found. |
 
 ---
@@ -121,7 +121,7 @@ sealed class AsyncValue<T> {
 
 | Variant | Fields |
 |---|---|
-| `AsyncLoading<T>` | — |
+| `AsyncLoading<T>` | (none) |
 | `AsyncData<T>` | `value: T` |
 | `AsyncError<T>` | `error: Object`, `stackTrace: StackTrace` |
 
@@ -189,7 +189,7 @@ class LoadUserCommand extends Command<AsyncValue<User>> {
 }
 ```
 
-Commands are reusable — multiple ViewModels can hold the same command type or the same instance.
+Commands are reusable. Multiple ViewModels can hold the same command type, or share the same instance.
 
 ---
 

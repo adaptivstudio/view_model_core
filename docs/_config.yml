@@ -1,11 +1,13 @@
 title: view_model_core
-description: Bare-bone ViewModel primitives for Flutter apps.
+description: Minimal ViewModel primitives for Flutter apps.
 remote_theme: pages-themes/cayman@v0.2.0
 plugins:
   - jekyll-remote-theme
 
 url: https://adaptivstudio.github.io
 baseurl: /view_model_core
+
+permalink: pretty
 
 markdown: kramdown
 
@@ -17,14 +19,9 @@ exclude:
   - node_modules/
   - vendor/
 
-navigation:
-  - title: Home
-    url: /
-  - title: Getting Started
-    url: /getting-started
-  - title: Concepts
-    url: /concepts
-  - title: API Reference
-    url: /api-reference
-  - title: Contributing
-    url: /contributing
+header_pages:
+  - index.md
+  - getting-started.md
+  - concepts.md
+  - api-reference.md
+  - contributing.md

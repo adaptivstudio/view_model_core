@@ -16,7 +16,7 @@ void main() {
       expect(vm.count, 2);
     });
 
-    test('dispose is final — listening after dispose throws', () {
+    test('dispose is final: listening after dispose throws', () {
       final vm = _CounterViewModel();
       vm.dispose();
       expect(() => vm.increment(), throwsA(isA<AssertionError>()));

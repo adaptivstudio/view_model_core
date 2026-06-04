@@ -60,7 +60,7 @@ void main() {
       expect(vm.count, 1);
     });
 
-    testWidgets('first entry is outermost — inner entries can see outer ones', (tester) async {
+    testWidgets('first entry is outermost; inner entries can see outer ones', (tester) async {
       // ScopeCreate entries are created in order; if a later create callback
       // needs to read an earlier VM it could do so via context in a real app.
       // Here we just verify all types are reachable.

@@ -4,8 +4,8 @@ import 'package:view_model_core/view_model_core.dart';
 /// An entry in a [MultiViewModelScope]. Each entry contributes one [ViewModel]
 /// to the widget tree. Two variants exist:
 ///
-/// - [ScopeCreate] — creates and **owns** a new VM (disposed on unmount).
-/// - [ScopeValue] — re-exposes an existing VM without taking ownership.
+/// - [ScopeCreate]: creates and **owns** a new VM (disposed on unmount).
+/// - [ScopeValue]: re-exposes an existing VM without taking ownership.
 sealed class ViewModelEntry {
   const ViewModelEntry();
 
@@ -25,7 +25,7 @@ final class ScopeCreate<T extends ViewModel> extends ViewModelEntry {
 }
 
 /// Re-exposes an existing [ViewModel] of type [T] (e.g. one held by the
-/// service locator) without taking ownership — the VM is **not** disposed
+/// service locator) without taking ownership. The VM is **not** disposed
 /// when the [MultiViewModelScope] leaves the tree.
 final class ScopeValue<T extends ViewModel> extends ViewModelEntry {
   const ScopeValue(this.viewModel);

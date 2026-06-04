@@ -23,5 +23,6 @@ header_pages:
   - index.md
   - getting-started.md
   - concepts.md
+  - example.md
   - api-reference.md
   - contributing.md

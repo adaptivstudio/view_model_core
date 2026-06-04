@@ -1,5 +1,5 @@
 <nav class="site-nav" role="navigation" aria-label="Main">
-  {% assign links = "Home:/|Getting Started:/getting-started/|Concepts:/concepts/|API Reference:/api-reference/|Contributing:/contributing/" | split: "|" %}
+  {% assign links = "Home:/|Getting Started:/getting-started/|Concepts:/concepts/|Example:/example/|API Reference:/api-reference/|Contributing:/contributing/" | split: "|" %}
   {% for link in links %}
     {% assign parts = link | split: ":" %}
     {% assign label = parts[0] %}

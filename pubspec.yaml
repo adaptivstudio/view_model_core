@@ -1,5 +1,5 @@
 name: view_model_core
-description: Bare-bone ViewModel primitives
+description: Minimal ViewModel primitives for Flutter apps.
 version: 0.0.1
 publish_to: none
 

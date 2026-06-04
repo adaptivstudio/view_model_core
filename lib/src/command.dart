@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// Base class for reusable commands.
 ///
 /// A command is a self-contained unit of async work that tracks its own state.
-/// Multiple ViewModels can hold the same command type — or the same instance —
+/// Multiple ViewModels can hold the same command type, or the same instance,
 /// to share behavior and state.
 ///
 /// Subclass and bring your own state type:

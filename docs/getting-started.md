@@ -152,7 +152,7 @@ vm.user.whenOrNull(
 
 ## Reusable commands
 
-A `Command<S>` is a `ValueNotifier` that wraps an async action with a running guard. Bring your own state type — the package doesn't prescribe one.
+A `Command<S>` is a `ValueNotifier` that wraps an async action with a running guard. Bring your own state type; the package doesn't prescribe one.
 
 ### Defining a command
 
@@ -333,8 +333,8 @@ MultiViewModelScope(
 )
 ```
 
-- `ScopeCreate<T>` — creates and **owns** a new VM (disposed on unmount).
-- `ScopeValue<T>` — re-exposes an existing VM without taking ownership.
+- `ScopeCreate<T>` creates and **owns** a new VM (disposed on unmount).
+- `ScopeValue<T>` re-exposes an existing VM without taking ownership.
 
 Entries are applied outermost-first, so VMs declared earlier can be read by VMs declared later via `ViewModelProvider.read<T>()` inside their `create` callbacks.
 

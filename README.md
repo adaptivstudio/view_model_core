@@ -1,10 +1,10 @@
 # view_model_core
 
-Bare-bone ViewModel primitives for Flutter apps.
+Minimal ViewModel primitives for Flutter apps.
 
 ## Why?
 
-Most MVVM frameworks for Flutter come with opinionated layers — dependency injection, routing, code generation. `view_model_core` strips that away and gives you only the **wiring**: a `ViewModel` base class, scoped providers, async state representation, and a typed event bus. Build your architecture on top; we handle the plumbing.
+Most MVVM frameworks for Flutter come with opinionated layers: dependency injection, routing, code generation. `view_model_core` strips that away and gives you only the **wiring**: a `ViewModel` base class, scoped providers, async state representation, and a typed event bus. Build your architecture on top; we handle the plumbing.
 
 ## Features
 
@@ -123,7 +123,7 @@ bus.on<UserLoggedOut>().listen((_) => clearLocalState());
 
 ### Reusable commands
 
-Commands encapsulate async work with a running guard. Bring your own state type — typically `AsyncValue<T>` or a custom sealed class:
+Commands encapsulate async work with a running guard. Bring your own state type, typically `AsyncValue<T>` or a custom sealed class:
 
 ```dart
 class LoadUserCommand extends Command<AsyncValue<User>> {
@@ -217,4 +217,4 @@ Please ensure:
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

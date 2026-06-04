@@ -118,7 +118,7 @@ If you're proposing a significant change, open an issue first to discuss the app
 
 The project prioritizes:
 
-1. **Simplicity** — minimal surface area, no unnecessary abstractions
-2. **Type safety** — leverage Dart's type system (sealed classes, generics)
-3. **Testability** — everything should be easy to test in isolation
-4. **No opinions** — provide primitives, not prescriptions
+1. **Simplicity.** Minimal surface area, no unnecessary abstractions.
+2. **Type safety.** Use Dart's type system (sealed classes, generics).
+3. **Testability.** Everything should be easy to test in isolation.
+4. **No opinions.** Provide primitives, not prescriptions.

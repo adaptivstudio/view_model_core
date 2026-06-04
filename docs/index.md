@@ -5,13 +5,13 @@ title: Home
 
 # view_model_core
 
-**Bare-bone ViewModel primitives for Flutter apps.**
+**Minimal ViewModel primitives for Flutter apps.**
 
 ---
 
 ## Why?
 
-Most MVVM frameworks for Flutter come with opinionated layers — dependency injection, routing, code generation. `view_model_core` strips that away and gives you only the **wiring**: a `ViewModel` base class, scoped providers, async state representation, and a typed event bus. Build your architecture on top; we handle the plumbing.
+Most MVVM frameworks for Flutter come with opinionated layers: dependency injection, routing, code generation. `view_model_core` strips that away and gives you only the **wiring**: a `ViewModel` base class, scoped providers, async state representation, and a typed event bus. Build your architecture on top; we handle the plumbing.
 
 ---
 
@@ -60,5 +60,5 @@ final vm = ViewModelProvider.of<CounterViewModel>(context);
 
 ---
 
-[Get started]({{ site.baseurl }}/getting-started){ .btn .btn-primary }
-[API Reference]({{ site.baseurl }}/api-reference){ .btn }
+<a href="{{ '/getting-started/' | relative_url }}" class="btn">Get started</a>
+<a href="{{ '/api-reference/' | relative_url }}" class="btn">API Reference</a>
